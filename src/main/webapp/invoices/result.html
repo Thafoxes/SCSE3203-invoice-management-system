@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Invoice result · NudgeWise</title>
+    <link rel="stylesheet" href="invoice.css">
+    <script type="module" src="invoice.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="new.html" data-form-link><span class="brand-mark" aria-hidden="true">N</span>NudgeWise</a>
+        <span class="section-name">Invoices</span>
+    </div>
+</header>
+<main class="page result-page" id="invoice-result">
+    <div class="page-heading">
+        <a class="back" href="new.html" data-form-link><span aria-hidden="true">‹</span> New invoice</a>
+        <h1 id="result-number" tabindex="-1">Invoice result</h1>
+    </div>
+    <p id="operation-error" class="notice error" role="alert" hidden></p>
+    <div id="result-details" hidden>
+        <div id="dispatch-state" class="dispatch-banner">
+            <span id="dispatch-symbol" class="dispatch-symbol" aria-hidden="true"></span>
+            <div>
+                <h2 id="dispatch-title"></h2>
+                <p id="dispatch-message" role="status"></p>
+            </div>
+        </div>
+        <section class="panel result-card">
+            <h2>Invoice details</h2>
+            <dl class="result-facts">
+                <div><dt>Customer</dt><dd id="result-customer"></dd></div>
+                <div><dt>Customer email</dt><dd id="result-email"></dd></div>
+                <div><dt>Payment due date</dt><dd id="result-due-date"></dd></div>
+                <div><dt>Payment status</dt><dd><span id="result-status" class="payment-status"></span></dd></div>
+                <div class="total"><dt>Total due</dt><dd id="result-total"></dd></div>
+            </dl>
+        </section>
+        <section id="retry-panel" class="panel" hidden>
+            <h2>Recipient email</h2>
+            <p class="small">Save a corrected email address, then resend this invoice.</p>
+            <form id="email-form">
+                <label>Customer email
+                    <input id="customer-email" type="email" autocomplete="email" maxlength="254" required
+                           aria-describedby="email-error">
+                    <span id="email-error" class="field-error"></span>
+                </label>
+                <button class="secondary" type="submit">Save email</button>
+            </form>
+            <button id="resend" class="primary" type="button">Resend invoice</button>
+        </section>
+    </div>
+</main>
+</body>
+</html>

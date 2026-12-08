@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New invoice · NudgeWise</title>
+    <link rel="stylesheet" href="invoice.css">
+    <script type="module" src="invoice.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="new.html" data-form-link><span class="brand-mark" aria-hidden="true">N</span>NudgeWise</a>
+        <a class="section-name" href="new.html?demo=1" data-demo-link>Try the demo</a>
+    </div>
+</header>
+<main class="page form-page">
+    <div class="page-heading">
+        <h1>New invoice</h1>
+        <p class="intro">Choose a customer, add line items, and send a PDF invoice.</p>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to use the invoice form.</p></noscript>
+    <p class="notice" data-demo-note hidden>Demo mode uses sample invoices and simulated email delivery.</p>
+    <form id="invoice-form">
+        <fieldset id="invoice-fields" disabled>
+            <div id="form-error" class="notice error" role="alert" hidden></div>
+            <div class="layout">
+                <div class="details">
+                    <section class="panel" aria-labelledby="invoice-details">
+                        <h2 id="invoice-details">Invoice details</h2>
+                        <div class="fields two-cols">
+                            <label>Customer
+                                <select id="customer" required aria-describedby="customer-error">
+                                    <option value="">Choose a customer</option>
+                                </select>
+                                <span id="customer-error" class="field-error"></span>
+                            </label>
+                            <div>
+                                <label>Payment due date
+                                    <input id="due-date" type="date" required aria-describedby="date-error">
+                                    <span id="date-error" class="field-error"></span>
+                                </label>
+                                <div id="due-terms" class="due-terms" role="group" aria-label="Days from issue date">
+                                    <button type="button" data-due-days="7" aria-pressed="false">7 days</button>
+                                    <button type="button" data-due-days="14" aria-pressed="false">14 days</button>
+                                    <button type="button" data-due-days="30" aria-pressed="false">30 days</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="panel" aria-labelledby="line-items">
+                        <div class="panel-heading">
+                            <h2 id="line-items">Line items <span id="item-count" class="item-count" aria-hidden="true" hidden></span></h2>
+                            <button id="add-item" class="secondary" type="button"><span aria-hidden="true">+</span> Add item</button>
+                        </div>
+                        <div id="items"></div>
+                        <div id="undo-strip" class="undo-strip" hidden>
+                            <span id="undo-message" role="status"></span>
+                            <button id="undo-remove" type="button" class="text-button">Undo</button>
+                        </div>
+                    </section>
+                </div>
+                <section class="panel summary" aria-labelledby="invoice-summary">
+                    <h2 id="invoice-summary">Invoice preview</h2>
+                    <div class="preview-stage">
+                        <div class="preview-paper">
+                            <div class="paper-heading">
+                                <span class="paper-icon" aria-hidden="true"></span>
+                                <span>Invoice</span>
+                            </div>
+                            <dl class="paper-facts">
+                                <div><dt>Billed to</dt><dd id="preview-customer">—</dd></div>
+                                <div><dt>Due date</dt><dd id="preview-date">—</dd></div>
+                                <div class="total"><dt>Estimated total</dt><dd id="total" aria-live="polite" aria-atomic="true">—</dd></div>
+                            </dl>
+                        </div>
+                    </div>
+                    <dl class="summary-breakdown">
+                        <div><dt>Subtotal</dt><dd id="subtotal">—</dd></div>
+                        <div><dt>Tax</dt><dd id="tax">—</dd></div>
+                    </dl>
+                    <button id="send" class="primary" type="submit">Generate &amp; send invoice</button>
+                    <p class="small">Sent to the customer’s email on file.</p>
+                </section>
+            </div>
+        </fieldset>
+    </form>
+    <template id="item-template">
+        <fieldset class="line-item">
+            <legend class="visually-hidden">Item</legend>
+            <div class="item-top">
+                <span data-item-title aria-hidden="true"></span>
+                <button type="button" class="text-button" data-remove>Remove</button>
+            </div>
+            <div class="item-row">
+                <div class="item-fields">
+                    <label>Product or service
+                        <select data-key="catalogItemId" required>
+                            <option value="">Choose an item</option>
+                        </select>
+                        <span class="field-error"></span>
+                    </label>
+                    <label>Quantity
+                        <input data-key="quantity" type="number" min="1" max="9999" step="1" value="1" required>
+                        <span class="field-error"></span>
+                    </label>
+                    <label>Unit price
+                        <input data-key="unitPrice" type="number" min="0" max="999999.99" step="0.01" required>
+                        <span class="field-error"></span>
+                    </label>
+                    <label>Tax (%)
+                        <input data-key="taxRate" type="number" min="0" max="100" step="0.01" required>
+                        <span class="field-error"></span>
+                    </label>
+                </div>
+            </div>
+            <p class="line-total">Line total <output data-line-total aria-live="off">—</output></p>
+        </fieldset>
+    </template>
+</main>
+</body>
+</html>
