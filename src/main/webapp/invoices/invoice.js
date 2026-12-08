@@ -21,6 +21,7 @@ function newRequestId() {
     return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
 }
 
+// Calculate in cents and round tax once per line.
 function lineAmounts(quantity, unitPrice, taxRate) {
     const subtotal = quantity * Math.round(unitPrice * 100);
     const rate = Math.round(taxRate * 100);
@@ -53,11 +54,13 @@ async function setupForm(form) {
     const undoButton = element("undo-remove");
     const formFields = new Map([["customerId", customer], ["dueDate", dueDate]]);
     let busy = false;
+    // Keep the removed row and its position so Undo restores the original inputs.
     let removedItem;
     let requestId;
     let options;
     try {
         options = await api("/form");
+        // Reuse this ID if the same form is submitted again after a failed request.
         requestId = newRequestId();
     } catch (failure) {
         showMessage(error, failure.form || "Unable to load the invoice form. Reload the page to try again.");
@@ -168,6 +171,7 @@ async function setupForm(form) {
         let firstInvalid;
         let message = failure.form || failure.items;
         for (const [key, text] of Object.entries(failure)) {
+            // The API uses zero-based keys such as items.0.quantity.
             const match = key.match(/^items\.([0-9]+)\.([A-Za-z]+)$/);
             const input = match
                 ? items.children[Number(match[1])]?.querySelector('[data-key="' + match[2] + '"]')
@@ -305,6 +309,7 @@ async function setupResult() {
     }
 
     async function update(path, body, button, pendingLabel, note) {
+        // Saving an address and resending must not overlap for this invoice.
         if (busy) return;
         busy = true;
         showMessage(error, "");

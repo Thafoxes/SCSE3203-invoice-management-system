@@ -7,6 +7,7 @@ const catalog = [
     { id: 12, name: "Monthly support", unitPrice: 240, taxRate: 8 },
     { id: 13, name: "Project materials", unitPrice: 35.50, taxRate: 0 }
 ];
+// Keep sample invoices in this tab so the result page can reopen them.
 const storageKey = "nudgewise.invoice-view.demo.v1";
 const currency = "MYR";
 

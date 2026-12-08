@@ -1,4 +1,5 @@
 const demo = new URLSearchParams(window.location.search).get("demo") === "1";
+// Keep requests under the deployed WAR's context path.
 const apiRoot = new URL("../api/invoices", import.meta.url).href;
 
 if (demo) {
@@ -20,6 +21,7 @@ export function openInvoiceResult(id) {
 
 export async function api(path, body) {
     if (demo) {
+        // Use the same response shape without calling the server.
         const { demoRequest } = await import("./invoice-demo.js");
         return demoRequest(path, body);
     }

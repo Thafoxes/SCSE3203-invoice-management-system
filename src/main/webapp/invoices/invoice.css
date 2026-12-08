@@ -130,6 +130,7 @@ h2 {
 
 .small { margin: .7rem 0 0; color: var(--muted); font-size: .875rem; }
 
+/* Form and preview layout */
 .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(19rem, 22.5rem);
@@ -293,6 +294,7 @@ button:disabled { cursor: default; opacity: .52; }
     box-shadow: 0 12px 30px rgb(41 74 135 / .085);
 }
 
+/* Receipt-style preview */
 .preview-stage {
     border: 1px solid #d7e4fc;
     border-radius: 1rem;
@@ -382,6 +384,7 @@ dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; overflow-wr
 .back span { font-size: 1.6rem; line-height: 1; }
 .result-page { max-inline-size: 48rem; padding-block-start: clamp(1.375rem, 4vw, 3rem); }
 .result-page .page-heading { margin-block-end: 1.5rem; }
+/* Dispatch feedback and payment status */
 .dispatch-banner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
