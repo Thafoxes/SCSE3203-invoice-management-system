@@ -1,9 +1,9 @@
 package com.special_topics_group_six.nudgewise.model.enums;
 
 public enum InvoiceStatus {
-    PENDING,
+    DRAFT,
+    PENDING_PAYMENT,
+    SENT,
     PAID,
-    OVERDUE,
-    DISPUTED,
-    CANCELED
+    OVERDUE
 }
