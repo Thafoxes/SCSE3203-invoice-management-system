@@ -8,6 +8,7 @@
     <artifactId>nudgewise</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>nudgewise</name>
+    
     <packaging>war</packaging>
 
     <properties>
@@ -51,6 +52,7 @@
     </dependencies>
 
     <build>
+        <finalName>nudgewise</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
